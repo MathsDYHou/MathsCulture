@@ -1,0 +1,290 @@
+\documentclass[aspectratio=169]{beamer}
+\setbeamertemplate{navigation symbols}{}
+\usepackage[UTF8]{ctex}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usefonttheme{serif}
+\usepackage{amsmath,amssymb,array,xcolor,subcaption,tikz,listings}
+\lstset
+{
+    basicstyle=\ttfamily\scriptsize,
+    backgroundcolor=\color{gray!10},
+    frame=single,
+    numbers=left,
+    breaklines=true,
+    tabsize=4,
+    showstringspaces=false,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+}
+\title{\textbf{“机”智过“人”……吗?}}
+\subtitle{浅析AI替代人类的不可能性——从几个悖论出发}
+\author
+{
+    \textit{数学}231\textit{~侯东杨~~林化}242\textit{~谈家先}
+    \\\textit{生科}24\textit{~郭好~~资环}251\textit{~蒋潇瑜}
+}
+\date{\today}
+\institute{北京林业大学}
+\setbeamertemplate{footline}
+{
+    \leavevmode%
+    \hbox
+    {%
+        \begin{beamercolorbox}[wd=.35\paperwidth,ht=2.5ex,dp=1ex,center]{author in head/foot}%
+            \hspace*{2ex}\textit{侯东杨（北京林业大学~理学院）}
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.35\paperwidth,ht=2.5ex,dp=1ex,center]{title in head/foot}%
+            \insertshorttitle
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.3\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+            \insertshortdate\hspace*{1em}
+            \insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
+        \end{beamercolorbox}%
+    }%
+    \vskip0pt%
+}
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{$\S0$~\textbf{背景}}
+    \begin{figure}
+        \centering
+        \begin{subfigure}{0.28\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{MC_1.png}
+            \caption{Alpha-GO vs 柯洁}
+        \end{subfigure}
+        \hskip0.02\textwidth
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{MC_2.png}
+            \caption{“小龙虾”OpenClaw}
+        \end{subfigure}
+    \end{figure}
+    AI可以与人类对弈,可以为人类编写程序,可以在开放权限的情况下对电脑进行自动控制.
+\end{frame}
+
+\begin{frame}{$\S0$~\textbf{背景}}
+    \begin{figure}
+        \centering
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{MC_3.png}
+            \caption{宇树科技~人型机器人}
+        \end{subfigure}
+        \hskip0.02\textwidth
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{MC_4.png}
+            \caption{HAAVK科技~德穆兰自动战车}
+        \end{subfigure}
+    \end{figure}
+    AI可以实体化应用于教育~医疗~环境~文化~军事等诸多领域,似乎在方方面面都有AI的身影.\textbf{未来的某一天,AI真的有可能替代人类吗?}
+\end{frame}
+
+\begin{frame}{$\S1$~\textbf{基本概念}}
+    \begin{block}{人工智能(Artificial Intelligence)}
+        人工智能,Artificial Intelligence,简称AI,是通过对函数空间进行优化,在给定数据分布或环境约束下,学习一个从输入到输出、从状态到行动的最优映射的过程.
+    \end{block}
+    \begin{itemize}
+        \item \textbf{AI运行的表述}
+        \[f_\theta:x\rightarrow y\]
+        从输入集合$x$,经过带参映射$f_\theta$,形成输出集合$y$.
+        \item \textbf{AI技术构建方式}
+        \[\theta^* = \arg\min_{\theta}E_{(x,y)\sim D}[L(f_{\theta}(x),y)]\]
+        在给定数据分布$D$下,通过调整参数$\theta$,使得模型$f_{\theta}$的输出$f_{\theta}(x)$与真实结果$y$之间的损失函数$L$的期望最小,从而得到最优参数 $\theta^*$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{$\S2$~\textbf{悖论一:罗素悖论}}
+    \begin{block}{\textbf{罗素悖论}}
+        所有不包含自身所在集合的集合,是否包含自身？
+        \\$R:=\{x\mid x\nsubseteq R\}, \quad R\subseteq R\Leftrightarrow R\nsubseteq R$
+    \end{block}
+    \begin{figure}
+        \centering
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{MC_5.png}
+            \caption{Bertrand Arthur William Russell}
+        \end{subfigure}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{$\S2$~\textbf{悖论一:罗素悖论}}
+    \begin{block}{\textbf{罗素悖论的通俗解释:理发师悖论}}
+        理发师:我只为不为自己理发的人理发.那么他为自己理发吗?
+    \end{block}
+    \begin{figure}
+        \centering
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{MC_6.png}
+            \caption{某本解释罗素悖论为理发师悖论的书}
+        \end{subfigure}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{$\S2$~\textbf{悖论一:罗素悖论}}
+    \begin{block}{\textbf{罗素悖论}}
+        所有不包含自身所在集合的集合,是否包含自身？
+        \\$R:=\{x\mid x\nsubseteq R\}, \quad R\subseteq R\Leftrightarrow R\nsubseteq R$
+    \end{block}
+    \begin{itemize}
+        \item \textbf{AI:映射与优化}
+        \[f_\theta:x\rightarrow y\]
+        \[\theta^* = \arg\min_{\theta}E_{(x,y)\sim D}[L(f_{\theta}(x),y)]\]
+        \item \textbf{以罗素悖论解释}
+        \begin{itemize}
+            \item AI本质上为函数映射$f_\theta:x\to y$与损失函数$L$的最优化过程,要求输入与输出之间存在确定关系,且评价标准$L(f_\theta(x),y)$可定义.
+            \item 罗素悖论指出,存在不可良定义的对象.即一定存在一类问题,映射$f_\theta$无法给出良定义,导致真值标准不存在,损失函数$L$亦无法构造.
+            \item AI仅能按既定算法完成任务,设定规则涉及自身时,它会陷入逻辑矛盾.这种矛盾,只有人类才能真正解决.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{$\S3$~\textbf{悖论二:哥德尔悖论}}
+    \begin{block}{\textbf{哥德尔悖论}}
+        这句话无法被当前系统证明为真.
+        \\$G\Leftrightarrow\neg\mathrm{Prov}_\mathbb{R}(G)$
+    \end{block}
+    \begin{figure}
+        \centering
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{MC_7.png}
+            \caption{Kurt Gödel}
+        \end{subfigure}
+        \hskip0.02\textwidth
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{MC_8.png}
+            \caption{哥德尔悖论的具体解释}
+        \end{subfigure}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{$\S3$~\textbf{悖论二:哥德尔悖论}}
+    \begin{block}{\textbf{哥德尔悖论}}
+        这句话无法被当前系统证明为真.
+        \\$G\Leftrightarrow\neg\mathrm{Prov}_\mathbb{R}(G)$
+    \end{block}
+    \begin{itemize}
+        \item \textbf{AI:映射与优化}
+        \[f_\theta:x\rightarrow y\]
+        \[\theta^* = \arg\min_{\theta}E_{(x,y)\sim D}[L(f_{\theta}(x),y)]\]
+        \item \textbf{以哥德尔悖论解释}
+        \begin{itemize}
+            \item 对于某些输入$x$,其“正确输出”$y$在系统内不可判定,误差$L(f_\theta(x),y)$无法构造,优化问题亦失去意义.
+            \item 这与罗素悖论中“对象不可定义”不同,哥德尔悖论揭示即使对象在语义上存在,算法系统仍可能无法获得其真值,导致存在系统无法涉及的盲区.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{$\S3$~\textbf{悖论二:哥德尔悖论}}
+    \begin{block}{\textbf{哥德尔悖论}}
+        这句话无法被当前系统证明为真.
+        \\$G\Leftrightarrow\neg\mathrm{Prov}_\mathbb{R}(G)$
+    \end{block}
+    \begin{figure}
+        \centering
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{MC_9.png}
+            \caption{AIGC,真的准确吗?}
+        \end{subfigure}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{$\S4$~\textbf{悖论三:中文房间悖论}}
+    \begin{block}{\textbf{中文房间悖论}}
+        即使一个系统能够正确处理语言符号,也不意味着它真正理解语言或具备认知能力.
+    \end{block}
+    \begin{figure}
+        \centering
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{MC_10.png}
+            \caption{很抽象的中文房间}
+        \end{subfigure}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{$\S4$~\textbf{悖论三:中文房间悖论}}
+    \begin{block}{\textbf{中文房间悖论}}
+        即使一个系统能够正确处理语言符号,也不意味着它真正理解语言或具备认知能力.
+    \end{block}
+    \begin{itemize}
+        \item \textbf{AI:映射与优化}
+        \[f_\theta:x\rightarrow y\]
+        \[\theta^* = \arg\min_{\theta}E_{(x,y)\sim D}[L(f_{\theta}(x),y)]\]
+        \item \textbf{以中文房间悖论解释}
+        \begin{itemize}
+            \item 中文房间悖论可以形式化为符号操作系统$y=f_\theta(x)$即仅通过规则$f_\theta$对输入$x$进行处理得到输出$y$,仅通过损失函数调整参数$\theta$.
+            \item 尽管该系统能够产生符合语言规范的回答,但系统本身并不理解符号的含义,也不理解优化输出结果的的意义.因此,即使$f_\theta(x)$能够逼近$y$,也只能说明符号处理的正确性,而不能推出系统具备真正的理解能力.
+            \item \textbf{AI无法从感情上理解人类的行为.}
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{$\S5$~\textbf{创造力问题:守城vs建城}}
+    \begin{block}{\textbf{创造力问题}}
+        “就算AI不理解意义,但它的创造力已经超过人类了！”
+        \\如果规则是一座城池,那么AI只是坚定的守城者,只有人类才会不断在城垣上修建新的工事.
+    \end{block}
+    \begin{figure}
+        \centering
+        \begin{subfigure}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{MC_11.png}
+            \caption{守城vs建城}
+        \end{subfigure}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{$\S5$~\textbf{创造力问题:守城vs建城}}
+    \begin{block}{\textbf{创造力问题}}
+        “就算AI不理解意义,但它的创造力已经超过人类了！”
+        \\如果规则是一座城池,那么AI只是坚定的守城者,只有人类才会不断在城垣上修建新的工事.
+    \end{block}
+    \begin{itemize}
+        \item \textbf{AI:映射与优化}
+        \[f_\theta:x\rightarrow y\]
+        \[\theta^* = \arg\min_{\theta}E_{(x,y)\sim D}[L(f_{\theta}(x),y)]\]
+        \item \textbf{创造力问题}
+        \begin{itemize}
+            \item 映射的输入仅可取值于$x$的定义域,必须保证$x$在当前系统允许范围内有意义;同时,AI的所有运算结果必须保证其自洽性.因此其运算在指定数域内封闭.
+            \item e.g.定义$f_\theta$在群$(\mathbb{Z},+)$上成立,则面对更大的数域:$\mathbb{Q},\mathbb{R},\mathbb{C}$,更复杂的运算方式乘法:$\bullet*\bullet$,开平方$\sqrt{\bullet}$,微分$d\bullet$,积分$\int_{a}^{b}\bullet$,当前定义的运算则失去意义.
+            \item 换而言之,AI本身只能在当前指定系统内寻找最优解;人类则是不断调整系统,改变定义域,获得符合要求的值域,成为规则的制造者.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{$\S6$~\textbf{总述}}
+    \begin{block}{\textbf{罗素悖论}}
+        所有不包含自身所在集合的集合,是否包含自身？
+    \end{block}
+    \begin{block}{\textbf{哥德尔悖论}}
+        这句话无法被当前系统证明为真.
+    \end{block}
+    \begin{block}{\textbf{中文房间悖论}}
+        即使一个系统能够正确处理语言符号,也不意味着它真正理解语言或具备认知能力.
+    \end{block}
+    \begin{block}{\textbf{创造力问题}}
+        如果规则是一座城池,那么AI只是坚定的守城者,只有人类才会不断在城垣上修建新的工事.
+    \end{block}
+    \begin{itemize}
+        \item 人类可以去创造“定义”,AI只能证明“定理”.
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\end{document}
